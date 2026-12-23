@@ -96,10 +96,8 @@ export class BedJetTransport extends EventEmitter {
   start(): void {
     this.stopped = false;
     this.enqueueRecycle();
-    // The silence watchdog is opt-in: recycling a healthy but quiet connection
-    // (a BedJet that's simply off sends no status) churns the radio for no
-    // reason. Real drops are caught by the disconnect handler, and a failed
-    // command reconnects on its own. Enable only if statusTimeoutMs > 0.
+    // Catches links that died without a disconnect event. statusTimeoutMs of 0
+    // turns it off.
     if (this.statusTimeoutMs > 0) {
       this.watchdog = setInterval(() => this.checkLiveness(), WATCHDOG_INTERVAL_MS);
     }

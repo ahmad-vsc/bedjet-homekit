@@ -98,10 +98,8 @@ export class BedJetPlatform implements DynamicPlatformPlugin {
 
       const provider = createNodeBleProvider();
       const transport = new BedJetTransport(provider, device.mac, {
-        // Silence watchdog is OFF by default (0): a BedJet that's simply off
-        // sends no status, so recycling on silence would needlessly churn the
-        // radio. Real drops and failed commands still trigger reconnects. Set
-        // statusTimeoutSeconds > 0 to opt back in (clamped to a 60s minimum).
+        // Silence watchdog is on by default (15s). Set statusTimeoutSeconds
+        // to 0 to turn it off; positive values are clamped to a 10s minimum.
         statusTimeoutMs: statusTimeoutMsFromConfig(this.config.statusTimeoutSeconds),
         maxBackoffMs: Math.max(5, Number(this.config.maxReconnectBackoffSeconds) || 60) * 1000,
         resetAdapter: resetBluetoothAdapter,

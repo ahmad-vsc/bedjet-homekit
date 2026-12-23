@@ -111,7 +111,10 @@ npm ci
 npm test
 ```
 
-The tests use a fake BLE layer, so you don't need a BedJet to run them.
+The tests use a fake BLE layer, so you don't need a BedJet to run them. See
+[CONTRIBUTING.md](CONTRIBUTING.md) to help out, and
+[docs/PROTOCOL.md](docs/PROTOCOL.md) for the BedJet V3 Bluetooth protocol if
+you're building something else.
 
 ## License
 
