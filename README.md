@@ -17,9 +17,15 @@ BedJet plugins.
 
 ## Install
 
+The plugin isn't on npm yet, so build it from source on the Homebridge host:
+
 ```bash
-# from a release tarball
-sudo npm install -g ./homebridge-bedjet-v3-0.1.0.tgz
+git clone https://github.com/ahmad-vsc/bedjet-homekit.git
+cd bedjet-homekit
+npm ci
+npm run build
+npm pack
+sudo npm install -g ./homebridge-bedjet-v3-*.tgz
 ```
 
 ### D-Bus permission (one-time)
@@ -65,8 +71,16 @@ Via the Homebridge UI (recommended), or in `config.json`:
 }
 ```
 
-Advanced (defaults shown): `"statusTimeoutSeconds": 300` — recycle the BLE
-connection after this much status silence; `"maxReconnectBackoffSeconds": 60`.
+Advanced options (defaults shown):
+
+- `"statusTimeoutSeconds": 15`: recycle the BLE connection after this much
+  status silence. A healthy BedJet sends status several times per second, so
+  15 seconds of silence means the link is dead. The minimum is 10; `0` turns the
+  check off (not recommended).
+- `"maxReconnectBackoffSeconds": 60`: longest wait between reconnect attempts.
+
+Switching the thermostat to Cool also sets the fan to 40% and the target to
+66°F, so cooling always starts from the same setting.
 
 ## Verification checklist (after install)
 
@@ -89,3 +103,16 @@ connection after this much status silence; `"maxReconnectBackoffSeconds": 60`.
   accepts one BLE connection; force-close the phone app.
 - **No devices found by scan** — check `bluetoothctl show` says `Powered: yes`,
   and that your user is in the `bluetooth` group.
+
+## Development
+
+```bash
+npm ci
+npm test
+```
+
+The tests use a fake BLE layer, so you don't need a BedJet to run them.
+
+## License
+
+[MIT](LICENSE)
